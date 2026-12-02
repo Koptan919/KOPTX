@@ -290,6 +290,11 @@ All new code is at the end of `extra.js` (section “v9.7”). Small hooks are i
 - **Installed APKs running a bundle before 9.9.2 only know `/Koptan/`**, so they need either the repo renamed back or one install of a new APK (build 12+). Web/PWA users must open the new address once (same origin, so their IndexedDB data is still there).
 - Verified: `tests/run.sh` (e2e 42/42, features 33/33, upd.js incl. `moved`, SW upgrade). Deployed 9.9.2 to gh-pages (version.json zip now under `/KOPTX/`). *Verify live site* run 42408971035 (checking `/KOPTX/`) all PASS. *Build APK* run 42408867644 = build 12 succeeded, signed with the permanent key (certificate SHA-256 matched): https://github.com/Koptan919/KOPTX/releases/download/v9.9.2-build-12/KOPTX.apk (7.7 MB). It installs over build 10/11 without uninstalling.
 
+### 2026-12-02: "repo deleted" scare — checked, nothing lost
+- The owner thought the repository had been deleted. `Koptan919/KOPTX` still exists: all branches match the local copy (`claude/new-session-a3tcdh` e98cdc1, `gh-pages` 78411ae), releases up to `v9.9.2-build-12`, Pages on, workflows present. *Verify live site* run 46919021107 all PASS (9.9.2).
+- Made a full git bundle of every branch (incl. gh-pages and `signing/`) and sent it to the owner to keep (`git clone KOPTX-full.bundle` restores everything; the `KEYSTORE_PASSWORD` secret has to be re-added by hand).
+- Supabase connector is attached to the session but needs the owner to authorize it in claude.ai connector settings before login/sync work can start.
+
 ---
 
 ## 8. Known issues / pending
